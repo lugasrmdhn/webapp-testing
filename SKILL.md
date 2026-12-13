@@ -13,6 +13,8 @@ To test local web applications, write native Python Playwright scripts.
 
 **Always run scripts with `--help` first** to see usage. DO NOT read the source until you try running the script first and find that a customized solution is abslutely necessary. These scripts can be very large and thus pollute your context window. They exist to be called directly as black-box scripts rather than ingested into your context window.
 
+**Prerequisite check:** before the first script, confirm the tooling exists: `python -c "import playwright"` and a Playwright chromium build. If either is missing, install it (`pip install playwright`, then `playwright install chromium`) instead of falling back to static inspection.
+
 ## Decision Tree: Choosing Your Approach
 
 ```
@@ -94,3 +96,9 @@ with sync_playwright() as p:
   - `element_discovery.py` - Discovering buttons, links, and inputs on a page
   - `static_html_automation.py` - Using file:// URLs for local HTML
   - `console_logging.py` - Capturing console logs during automation
+
+## House adaptation — how lugas works
+
+- Verify the rendered end state — screenshot and DOM after `networkidle` — never claim a UI works from reading its code.
+- Report briefly in casual Indonesian: what you exercised, pass/fail per flow, and the screenshot or log paths as evidence. A flow you could not run is reported as not run, never as passed.
+- If Playwright or its browsers are missing, install them first (`pip install playwright`, `playwright install chromium`) and say so in the report; don't silently switch to reading HTML.
